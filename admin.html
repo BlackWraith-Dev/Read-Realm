@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReadRealm Admin — Catalog &amp; Requests Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Projector-Friendly Animated 2D Line-Art SVG Doodle Wallpaper (28 Doodles) -->
+  <div class="doodle-bg" aria-hidden="true">
+    <svg class="doodle-sprite" aria-hidden="true">
+      <defs>
+        <symbol id="d-open-book" viewBox="0 0 48 48">
+          <path d="M24 12C19 9 12 9 6 11.5V37C12 34.5 19 34.5 24 38C29 34.5 36 34.5 42 37V11.5C36 9 29 9 24 12Z" />
+          <path d="M24 12V38" />
+          <path d="M11 18H19M11 23H18M11 28H16M29 18H37M30 23H37M32 28H37" />
+        </symbol>
+        <symbol id="d-stacked-books" viewBox="0 0 48 48">
+          <rect x="7" y="29" width="34" height="9" rx="2" />
+          <path d="M13 29V38M35 29V38" />
+          <rect x="10" y="20" width="30" height="9" rx="2" />
+          <path d="M16 20V29M34 20V29" />
+          <rect x="8" y="11" width="28" height="9" rx="2" />
+          <path d="M28 11V24L31 21.5L34 24V11" />
+        </symbol>
+        <symbol id="d-speech" viewBox="0 0 48 48">
+          <path d="M9 12H39C41.2 12 43 13.8 43 16V30C43 32.2 41.2 34 39 34H22L13 41V34H9C6.8 34 5 32.2 5 30V16C5 13.8 6.8 12 9 12Z" />
+          <path d="M14 20H34M14 26H27" />
+        </symbol>
+        <symbol id="d-sparkles" viewBox="0 0 48 48">
+          <path d="M22 6L24.8 18.2L37 21L24.8 23.8L22 36L19.2 23.8L7 21L19.2 18.2L22 6Z" />
+          <path d="M37 29L38.4 34.6L44 36L38.4 37.4L37 43L35.6 37.4L30 36L35.6 34.6L37 29Z" />
+          <circle cx="11" cy="36" r="2" />
+        </symbol>
+        <symbol id="d-pen" viewBox="0 0 48 48">
+          <path d="M35 7L41 13L20 34L8 40L14 28L35 7Z" />
+          <path d="M29 13L35 19" />
+          <path d="M8 40L19 29" />
+          <circle cx="20.5" cy="27.5" r="1.6" />
+        </symbol>
+        <symbol id="d-bookmark" viewBox="0 0 48 48">
+          <path d="M14 8H34C35.1 8 36 8.9 36 10V40L24 32L12 40V10C12 8.9 12.9 8 14 8Z" />
+          <path d="M24 14L25.5 18.5L30 20L25.5 21.5L24 26L22.5 21.5L18 20L22.5 18.5L24 14Z" />
+        </symbol>
+        <symbol id="d-glasses" viewBox="0 0 48 48">
+          <circle cx="14.5" cy="27" r="7.5" />
+          <circle cx="33.5" cy="27" r="7.5" />
+          <path d="M22 27C23.2 25.5 24.8 25.5 26 27" />
+          <path d="M7 25L11 15C11.7 13.5 13 13 14.5 13" />
+          <path d="M41 25L37 15C36.3 13.5 35 13 33.5 13" />
+        </symbol>
+        <symbol id="d-scroll" viewBox="0 0 48 48">
+          <path d="M13 11H35C37.2 11 39 12.8 39 15C39 17.2 37.2 19 35 19H33V35C33 37.8 30.8 40 28 40H11C8.8 40 7 38.2 7 36C7 33.8 8.8 32 11 32H13V11Z" />
+          <path d="M13 11C10.8 11 9 12.8 9 15C9 17.2 10.8 19 13 19" />
+          <path d="M18 20H28M18 25H28M18 30H24" />
+        </symbol>
+        <symbol id="d-page-turn" viewBox="0 0 48 48">
+          <path d="M11 7H30L39 16V41H11V7Z" />
+          <path d="M30 7V16H39" />
+          <path d="M17 22H33M17 28H33M17 34H26" />
+          <path d="M31 35C34 35 36.5 32.5 36.5 29.5" />
+        </symbol>
+        <symbol id="d-manga-panel" viewBox="0 0 48 48">
+          <rect x="7" y="7" width="34" height="34" rx="2.5" />
+          <path d="M7 22H41M25 7V22M20 22L17 41" />
+          <path d="M12 13L20 16M29 14H36M25 30L36 28M26 35L35 34" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- 9 Vertical Lanes x 2 Doodles/Lane = 18 Non-Overlapping Doodles -->
+    <svg class="doodle doodle--1"><use href="#d-open-book" /></svg>
+    <svg class="doodle doodle--2"><use href="#d-sparkles" /></svg>
+    <svg class="doodle doodle--3"><use href="#d-pen" /></svg>
+    <svg class="doodle doodle--4"><use href="#d-speech" /></svg>
+    <svg class="doodle doodle--5"><use href="#d-glasses" /></svg>
+    <svg class="doodle doodle--6"><use href="#d-stacked-books" /></svg>
+    <svg class="doodle doodle--7"><use href="#d-bookmark" /></svg>
+    <svg class="doodle doodle--8"><use href="#d-scroll" /></svg>
+    <svg class="doodle doodle--9"><use href="#d-page-turn" /></svg>
+    <svg class="doodle doodle--10"><use href="#d-manga-panel" /></svg>
+    <svg class="doodle doodle--11"><use href="#d-open-book" /></svg>
+    <svg class="doodle doodle--12"><use href="#d-sparkles" /></svg>
+    <svg class="doodle doodle--13"><use href="#d-speech" /></svg>
+    <svg class="doodle doodle--14"><use href="#d-pen" /></svg>
+    <svg class="doodle doodle--15"><use href="#d-stacked-books" /></svg>
+    <svg class="doodle doodle--16"><use href="#d-bookmark" /></svg>
+    <svg class="doodle doodle--17"><use href="#d-glasses" /></svg>
+    <svg class="doodle doodle--18"><use href="#d-page-turn" /></svg>
+  </div>
+
+  <!-- Admin Top Navigation Bar -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="admin.html" class="brand" aria-label="ReadRealm Admin Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 6.2C9.8 4.6 6.4 4.3 3.5 5.3V18.8C6.4 17.8 9.8 18.1 12 19.7C14.2 18.1 17.6 17.8 20.5 18.8V5.3C17.6 4.3 14.2 4.6 12 6.2Z" />
+              <path d="M12 6.2V19.7" />
+            </svg>
+          </span>
+          <span class="brand-name">ReadRealm</span>
+          <span class="admin-badge-pill">Admin</span>
+        </a>
+
+        <a href="index.html" class="pill-btn pill-btn--ghost">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5M11 6L5 12L11 18" />
+          </svg>
+          <span>Back to Site</span>
+        </a>
+      </div>
+
+      <div class="header-right" id="admin-header-user" hidden>
+        <span class="admin-stat-pill">
+          <strong id="admin-user-name">Admin</strong>
+        </span>
+        <button type="button" class="pill-btn pill-btn--outline" id="admin-logout-btn">
+          Log Out
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="container">
+      <!-- Initial Session Verification State -->
+      <div id="admin-loading" class="admin-access-gate">
+        <div class="skeleton-block" style="width:58px;height:58px;margin:0 auto 16px;border-radius:16px;"></div>
+        <div class="skeleton-block skeleton-line" style="width:60%;margin:0 auto 10px;height:20px;"></div>
+        <div class="skeleton-block skeleton-line skeleton-line--short" style="margin:0 auto;"></div>
+      </div>
+
+      <!-- Protected Access Denied Gate (Shown if Guest or role !== 'admin') -->
+      <section id="admin-access-gate" class="admin-access-gate" hidden aria-labelledby="access-gate-title">
+        <div class="admin-access-gate__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3L4 7V12C4 16.9 7.4 20.6 12 22C16.6 20.6 20 16.9 20 12V7L12 3Z" />
+            <path d="M12 8V12M12 16H12.01" />
+          </svg>
+        </div>
+        <h1 id="access-gate-title">Admin Access Required</h1>
+        <p id="access-gate-message">
+          Sign in with a ReadRealm administrator account on the main site to manage series, chapters, and reader book requests.
+        </p>
+        <a href="index.html" class="pill-btn pill-btn--primary">
+          &larr; Back to ReadRealm
+        </a>
+      </section>
+
+      <!-- Authenticated Admin Dashboard Workspace (Hidden until role === 'admin' verified) -->
+      <div id="admin-workspace" hidden>
+        <div class="admin-hero">
+          <div>
+            <span class="eyebrow-tag">CONTENT OPERATIONS</span>
+            <h1>ReadRealm Admin Dashboard</h1>
+            <p>Publish new series, release chapters, and review Unlimited member book requests.</p>
+          </div>
+          <div class="admin-stats-strip">
+            <span class="admin-stat-pill">
+              <strong id="stat-series-count">0</strong>
+              <span>Series in Catalog</span>
+            </span>
+            <span class="admin-stat-pill">
+              <strong id="stat-pending-count">0</strong>
+              <span>Pending Requests</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Snappy 3-Section Pill Tabs -->
+        <div class="admin-tabs-bar" role="tablist" aria-label="Admin sections">
+          <button
+            type="button"
+            class="admin-tab-btn is-active"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-add-series"
+            data-admin-tab="add-series"
+          >
+            Add New Series
+          </button>
+          <button
+            type="button"
+            class="admin-tab-btn"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-add-chapter"
+            data-admin-tab="add-chapter"
+          >
+            Add Chapter to Series
+          </button>
+          <button
+            type="button"
+            class="admin-tab-btn"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-book-requests"
+            data-admin-tab="book-requests"
+          >
+            <span>Book Requests</span>
+            <span class="count-chip" id="tab-pending-chip" hidden>0</span>
+          </button>
+        </div>
+
+        <!-- TAB 1: Add New Series -->
+        <section id="panel-add-series" class="admin-panel" role="tabpanel">
+          <div class="admin-split">
+            <div class="admin-card">
+              <h2 class="admin-card__title">Add New Series</h2>
+              <p class="admin-card__subtitle">Create a new Book, Study Material, Light Novel, Novel, or Comic directly in Supabase.</p>
+
+              <form class="form-stack" id="add-series-form">
+                <div class="form-grid-2">
+                  <div class="form-field">
+                    <label for="series-title-input">Series Title</label>
+                    <input
+                      type="text"
+                      id="series-title-input"
+                      name="title"
+                      class="form-input"
+                      placeholder="e.g., Operating Systems Field Guide"
+                      required
+                    />
+                  </div>
+                  <div class="form-field">
+                    <label for="series-author-input">Author</label>
+                    <input
+                      type="text"
+                      id="series-author-input"
+                      name="author"
+                      class="form-input"
+                      placeholder="e.g., Dr. Elena Rostova"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-field">
+                    <label for="series-category-select">Category</label>
+                    <select id="series-category-select" name="category_id" class="form-select" required></select>
+                  </div>
+                  <div class="form-field">
+                    <label for="series-subcategory-select">Subcategory</label>
+                    <select id="series-subcategory-select" name="subcategory_id" class="form-select" required></select>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label>Cover Gradient Preset</label>
+                  <div class="gradient-picker" id="gradient-picker" role="radiogroup" aria-label="Cover gradient presets"></div>
+                </div>
+
+                <div class="form-field">
+                  <label for="series-synopsis-input">Synopsis</label>
+                  <textarea
+                    id="series-synopsis-input"
+                    name="synopsis"
+                    class="form-textarea"
+                    placeholder="Write a concise editorial summary of this series..."
+                    required
+                  ></textarea>
+                </div>
+
+                <div class="form-field">
+                  <label>Homepage Placement</label>
+                  <div class="checkbox-row">
+                    <label class="checkbox-pill">
+                      <input type="checkbox" id="series-trending-check" name="is_trending" />
+                      <span>Feature in Trending</span>
+                    </label>
+                    <label class="checkbox-pill">
+                      <input type="checkbox" id="series-popular-check" name="is_popular" />
+                      <span>Feature in Popular</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <button type="reset" class="pill-btn pill-btn--ghost" id="series-reset-btn">Reset</button>
+                  <button type="submit" class="pill-btn pill-btn--primary" id="series-submit-btn">
+                    Publish Series
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Live Cover Preview Panel -->
+            <aside class="admin-card admin-card--surface">
+              <h3 class="admin-card__title">Live Cover Preview</h3>
+              <p class="admin-card__subtitle">Matches how the card renders on the main ReadRealm homepage.</p>
+              <div class="cover-preview-wrap" id="series-cover-preview"></div>
+              <p class="preview-meta-note" id="series-preview-caption">Select a category and gradient preset</p>
+            </aside>
+          </div>
+        </section>
+
+        <!-- TAB 2: Add Chapter to Series -->
+        <section id="panel-add-chapter" class="admin-panel" role="tabpanel" hidden>
+          <div class="admin-split">
+            <div class="admin-card">
+              <h2 class="admin-card__title">Add Chapter or Full Book</h2>
+              <p class="admin-card__subtitle">Configure metadata below, then choose one of the 3 publishing studios.</p>
+
+              <div class="form-stack" id="chapter-meta-group">
+                <div class="form-field">
+                  <label for="chapter-series-select">Select Series</label>
+                  <select id="chapter-series-select" name="series_id" class="form-select" required></select>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-field">
+                    <label for="chapter-number-input">Chapter Number</label>
+                    <input
+                      type="number"
+                      id="chapter-number-input"
+                      name="chapter_number"
+                      class="form-input"
+                      min="1"
+                      step="1"
+                      value="1"
+                      required
+                    />
+                  </div>
+                  <div class="form-field">
+                    <label for="chapter-cost-input">Credit Cost (0 = Free)</label>
+                    <input
+                      type="number"
+                      id="chapter-cost-input"
+                      name="credit_cost"
+                      class="form-input"
+                      min="0"
+                      step="1"
+                      value="0"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="chapter-title-input">Chapter or Full Book Title</label>
+                  <input
+                    type="text"
+                    id="chapter-title-input"
+                    name="title"
+                    class="form-input"
+                    placeholder="e.g., Episode 4: Skyline Showdown or Complete 7th Edition"
+                  />
+                </div>
+
+                <!-- 3 Content Upload Modes -->
+                <div>
+                  <h3 class="upload-methods-heading">Content Upload Method</h3>
+                  <div class="upload-methods-grid">
+                    <!-- Card 1: Manga / Image ZIP -->
+                    <div class="upload-method-card">
+                      <span class="upload-method-card__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="3" y="4" width="18" height="16" rx="2.5" />
+                          <circle cx="8.5" cy="9.5" r="1.5" />
+                          <path d="M21 15L15.5 10L6 20" />
+                        </svg>
+                      </span>
+                      <h4 class="upload-method-card__title">Want to upload a ZIP?</h4>
+                      <p class="upload-method-card__desc">
+                        Upload numbered Manga or Comic image packs (.png, .jpg, .webp) with live width &amp; color tuning.
+                      </p>
+                      <button type="button" class="pill-btn pill-btn--primary" id="open-zip-studio-btn">
+                        Open ZIP Upload Editor
+                      </button>
+                    </div>
+
+                    <!-- Card 2: Full Book PDF -->
+                    <div class="upload-method-card">
+                      <span class="upload-method-card__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                          <path d="M14 3v5h5" />
+                          <path d="M9 13h6M9 17h4" />
+                        </svg>
+                      </span>
+                      <h4 class="upload-method-card__title">Upload a full book PDF at once?</h4>
+                      <p class="upload-method-card__desc">
+                        Ideal for full textbooks (e.g., <code>database-top-down-approach-7th-ed.pdf</code>). Readers get a 30% free preview and unlock the rest + PDF download with credits.
+                      </p>
+                      <button type="button" class="pill-btn pill-btn--primary" id="open-pdf-studio-btn">
+                        Upload PDF
+                      </button>
+                    </div>
+
+                    <!-- Card 3: Custom Writer -->
+                    <div class="upload-method-card">
+                      <span class="upload-method-card__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M12 20h9" />
+                          <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                        </svg>
+                      </span>
+                      <h4 class="upload-method-card__title">Want to write your own?</h4>
+                      <p class="upload-method-card__desc">
+                        Distraction-free rich-text studio for Novels, Light Novels, and structured Study Notes with live preview.
+                      </p>
+                      <button type="button" class="pill-btn pill-btn--primary" id="open-writer-studio-btn">
+                        Open Writer Editor
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Selected Series Existing Chapters Reference -->
+            <aside class="admin-card admin-card--surface">
+              <h3 class="admin-card__title" id="existing-chapters-heading">Existing Chapters</h3>
+              <p class="admin-card__subtitle" id="existing-chapters-sub">Select a series to view its published chapters.</p>
+              <div class="mini-chapter-list" id="existing-chapters-list"></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- TAB 3: Book Requests -->
+        <section id="panel-book-requests" class="admin-panel" role="tabpanel" hidden>
+          <div class="admin-card">
+            <div class="requests-toolbar">
+              <div>
+                <h2 class="admin-card__title">Reader Book Requests</h2>
+                <p class="admin-card__subtitle" style="margin-bottom:0;">
+                  Submitted by Unlimited members via "Request a Book". Update status with one click.
+                </p>
+              </div>
+              <button type="button" class="pill-btn pill-btn--ghost" id="refresh-requests-btn">
+                Refresh
+              </button>
+            </div>
+
+            <div class="requests-filter-group" id="requests-filter-bar" role="group" aria-label="Filter requests by status" style="margin-bottom:18px;">
+              <button type="button" class="subcat-pill is-active" data-req-filter="all">All</button>
+              <button type="button" class="subcat-pill" data-req-filter="pending">Pending</button>
+              <button type="button" class="subcat-pill" data-req-filter="approved">Approved</button>
+              <button type="button" class="subcat-pill" data-req-filter="completed">Completed</button>
+              <button type="button" class="subcat-pill" data-req-filter="rejected">Rejected</button>
+            </div>
+
+            <div class="admin-requests-list" id="admin-requests-list" aria-live="polite"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Studio Modal Backdrop (Focus Staging Blur) -->
+  <div class="modal-backdrop" id="admin-modal-backdrop" hidden></div>
+
+  <!-- STUDIO MODAL 1: Manga / Image ZIP Upload Editor -->
+  <div class="modal-shell" id="modal-zip-studio" role="dialog" aria-modal="true" aria-labelledby="zip-studio-title" hidden>
+    <div class="modal-panel modal-panel--studio">
+      <div class="studio-header">
+        <div>
+          <h2 class="studio-header__title" id="zip-studio-title">Manga / Image ZIP Upload Studio</h2>
+          <p class="studio-header__sub" id="zip-studio-meta">Select a .zip pack to preview pages and tune display settings</p>
+        </div>
+        <button type="button" class="icon-close-btn" data-close-studio aria-label="Close ZIP studio">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6L18 18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="studio-banner">
+        <span>Expected ZIP structure:</span>
+        <code>ZIP = folder &rarr; (page1.png/jpg) or (1.png/jpg), (page2.png/jpg) or (2.png/jpg) ...</code>
+      </div>
+
+      <div class="studio-body">
+        <div class="studio-sidebar">
+          <div class="dropzone" id="zip-dropzone">
+            <input type="file" id="zip-file-input" accept=".zip,application/zip" aria-label="Choose ZIP file" />
+            <strong>Drop .zip file here</strong>
+            <span id="zip-file-label">or click to browse (.png, .jpg, .jpeg, .webp)</span>
+          </div>
+
+          <div class="form-field">
+            <label for="zip-title-input">Chapter Title</label>
+            <input type="text" id="zip-title-input" class="form-input" placeholder="e.g., Chapter 7: Neon Rain" />
+          </div>
+
+          <div class="slider-control">
+            <div class="slider-control__head">
+              <span>Page Size / Width</span>
+              <span id="zip-width-val">85%</span>
+            </div>
+            <input type="range" id="zip-width-slider" min="50" max="100" value="85" />
+          </div>
+
+          <div class="slider-control">
+            <div class="slider-control__head">
+              <span>Brightness</span>
+              <span id="zip-brightness-val">100%</span>
+            </div>
+            <input type="range" id="zip-brightness-slider" min="60" max="140" value="100" />
+          </div>
+
+          <div class="slider-control">
+            <div class="slider-control__head">
+              <span>Contrast</span>
+              <span id="zip-contrast-val">100%</span>
+            </div>
+            <input type="range" id="zip-contrast-slider" min="60" max="160" value="100" />
+          </div>
+
+          <div class="slider-control">
+            <div class="slider-control__head">
+              <span>Saturation</span>
+              <span id="zip-saturation-val">100%</span>
+            </div>
+            <input type="range" id="zip-saturation-slider" min="0" max="180" value="100" />
+          </div>
+
+          <div>
+            <div class="slider-control__head" style="margin-bottom:8px;">
+              <span>Color Presets</span>
+            </div>
+            <div class="preset-pills" id="zip-preset-pills">
+              <button type="button" class="preset-pill-btn is-active" data-zip-preset="original">Original</button>
+              <button type="button" class="preset-pill-btn" data-zip-preset="bw-manga">Crisp B&amp;W Manga</button>
+              <button type="button" class="preset-pill-btn" data-zip-preset="warm-paper">Warm Paper</button>
+              <button type="button" class="preset-pill-btn" data-zip-preset="vivid">Vivid Color</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="studio-preview" id="zip-preview-scroll">
+          <div class="empty-state" id="zip-preview-empty">
+            <h3>No ZIP pages loaded yet</h3>
+            <p>Upload a .zip archive on the left to inspect all extracted pages in a scrollable Webtoon/Manga strip.</p>
+          </div>
+          <div class="manga-strip" id="zip-manga-strip" hidden></div>
+        </div>
+      </div>
+
+      <div class="studio-footer">
+        <span class="result-meta" id="zip-page-count">0 pages extracted</span>
+        <div style="display:flex;gap:10px;">
+          <button type="button" class="pill-btn pill-btn--ghost" data-close-studio>Cancel</button>
+          <button type="button" class="pill-btn pill-btn--primary" id="zip-upload-submit-btn" disabled>
+            Save &amp; Upload Chapter
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDIO MODAL 2: Full Book PDF Upload Editor -->
+  <div class="modal-shell" id="modal-pdf-studio" role="dialog" aria-modal="true" aria-labelledby="pdf-studio-title" hidden>
+    <div class="modal-panel modal-panel--studio">
+      <div class="studio-header">
+        <div>
+          <h2 class="studio-header__title" id="pdf-studio-title">Full Book PDF Publishing Studio</h2>
+          <p class="studio-header__sub" id="pdf-studio-meta">Upload a complete PDF book with automatic 30% free preview enforcement</p>
+        </div>
+        <button type="button" class="icon-close-btn" data-close-studio aria-label="Close PDF studio">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6L18 18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="studio-banner">
+        <span><strong>Full Book Mode:</strong> Publishing a Full Book PDF sets this series to Full Book mode (no chapter list). Readers get the first 30% free and unlock the remaining 70% + PDF download with credits.</span>
+      </div>
+
+      <div class="studio-body">
+        <div class="studio-sidebar">
+          <div class="dropzone" id="pdf-dropzone">
+            <input type="file" id="pdf-file-input" accept=".pdf,application/pdf" aria-label="Choose PDF file" />
+            <strong>Drop .pdf book here</strong>
+            <span id="pdf-file-label">or click to browse (e.g., database-top-down-approach-7th-ed.pdf)</span>
+          </div>
+
+          <div class="form-field">
+            <label for="pdf-title-input">Book Edition Title</label>
+            <input type="text" id="pdf-title-input" class="form-input" placeholder="e.g., Complete Edition PDF" />
+          </div>
+
+          <div class="form-field">
+            <label for="pdf-cost-input">Unlock Credit Cost</label>
+            <input type="number" id="pdf-cost-input" class="form-input" min="0" step="1" value="10" />
+          </div>
+
+          <div class="form-banner form-banner--info" id="pdf-cutoff-summary" style="margin:0;">
+            Upload a PDF to auto-detect total pages and calculate the 30% free preview cutoff.
+          </div>
+        </div>
+
+        <div class="studio-preview" id="pdf-preview-scroll">
+          <div class="empty-state" id="pdf-preview-empty">
+            <h3>No PDF loaded yet</h3>
+            <p>Drop a PDF file on the left to render a scrollable page preview and verify the 30% free preview cutoff.</p>
+          </div>
+          <div class="pdf-pages-stack" id="pdf-preview-stack" hidden></div>
+        </div>
+      </div>
+
+      <div class="studio-footer">
+        <span class="result-meta" id="pdf-pages-readout">0 pages detected</span>
+        <div style="display:flex;gap:10px;">
+          <button type="button" class="pill-btn pill-btn--ghost" data-close-studio>Cancel</button>
+          <button type="button" class="pill-btn pill-btn--primary" id="pdf-publish-submit-btn" disabled>
+            Publish Full Book
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDIO MODAL 3: Custom Writer Studio -->
+  <div class="modal-shell" id="modal-writer-studio" role="dialog" aria-modal="true" aria-labelledby="writer-studio-title" hidden>
+    <div class="modal-panel modal-panel--studio">
+      <div class="studio-header">
+        <div>
+          <h2 class="studio-header__title" id="writer-studio-title">Custom Writer Studio</h2>
+          <p class="studio-header__sub" id="writer-studio-meta">Editorial writing mode for Novels, Light Novels &amp; Study Notes</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <button type="button" class="pill-btn pill-btn--ghost" id="writer-preview-toggle" aria-pressed="false">
+            Preview Mode
+          </button>
+          <button type="button" class="icon-close-btn" data-close-studio aria-label="Close writer studio">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6L6 18M6 6L18 18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Inline Title Bar inside Writer Studio -->
+      <div style="padding:10px 20px;border-bottom:1px solid var(--border-hairline);background:#FFFFFF;display:flex;align-items:center;gap:12px;">
+        <label for="writer-title-input" style="font-size:0.82rem;font-weight:700;color:var(--text-muted);white-space:nowrap;">Chapter Title:</label>
+        <input type="text" id="writer-title-input" class="form-input" style="min-height:38px;padding:6px 12px;" placeholder="Enter chapter title..." />
+      </div>
+
+      <!-- Rich Formatting Toolbar -->
+      <div class="writer-toolbar" id="writer-toolbar" role="toolbar" aria-label="Formatting controls">
+        <button type="button" class="writer-tool-btn" data-cmd="formatBlock" data-val="H1" title="Heading 1">H1</button>
+        <button type="button" class="writer-tool-btn" data-cmd="formatBlock" data-val="H2" title="Heading 2">H2</button>
+        <button type="button" class="writer-tool-btn" data-cmd="formatBlock" data-val="H3" title="Heading 3">H3</button>
+        <button type="button" class="writer-tool-btn" data-cmd="formatBlock" data-val="P" title="Paragraph">P</button>
+        <span class="writer-tool-sep" aria-hidden="true"></span>
+        <button type="button" class="writer-tool-btn" data-cmd="bold" title="Bold"><strong>B</strong></button>
+        <button type="button" class="writer-tool-btn" data-cmd="italic" title="Italic"><em>I</em></button>
+        <button type="button" class="writer-tool-btn" data-cmd="underline" title="Underline"><u>U</u></button>
+        <button type="button" class="writer-tool-btn" data-cmd="formatBlock" data-val="BLOCKQUOTE" title="Blockquote">&ldquo;&rdquo;</button>
+        <span class="writer-tool-sep" aria-hidden="true"></span>
+        <button type="button" class="writer-tool-btn" data-cmd="insertUnorderedList" title="Bullet List">&bull; List</button>
+        <button type="button" class="writer-tool-btn" data-cmd="insertOrderedList" title="Numbered List">1. List</button>
+        <span class="writer-tool-sep" aria-hidden="true"></span>
+        <button type="button" class="writer-tool-btn" data-cmd="justifyLeft" title="Align Left">Left</button>
+        <button type="button" class="writer-tool-btn" data-cmd="justifyCenter" title="Align Center">Center</button>
+        <button type="button" class="writer-tool-btn" data-cmd="justifyFull" title="Justify">Justify</button>
+        <button type="button" class="writer-tool-btn" data-cmd="insertHorizontalRule" title="Horizontal Divider">&mdash;</button>
+        <span class="writer-tool-sep" aria-hidden="true"></span>
+        <button type="button" class="writer-tool-btn" data-cmd="undo" title="Undo">&#8630;</button>
+        <button type="button" class="writer-tool-btn" data-cmd="redo" title="Redo">&#8631;</button>
+      </div>
+
+      <div class="writer-canvas-wrap">
+        <div
+          id="writer-editor-surface"
+          class="writer-editor-paper"
+          contenteditable="true"
+          data-placeholder="Begin writing your chapter here..."
+          aria-label="Chapter content editor"
+        ></div>
+        <div id="writer-preview-surface" class="reader-paper" hidden></div>
+      </div>
+
+      <div class="studio-footer">
+        <div class="writer-stats" id="writer-stats">
+          <span id="writer-word-count">0 words</span>
+          <span id="writer-char-count">0 characters</span>
+          <span id="writer-read-time">1 min read</span>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <button type="button" class="pill-btn pill-btn--ghost" data-close-studio>Cancel</button>
+          <button type="button" class="pill-btn pill-btn--primary" id="writer-publish-submit-btn">
+            Save &amp; Publish Chapter
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Region -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

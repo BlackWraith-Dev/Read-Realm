@@ -11,61 +11,97 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <!-- Subtle Animated 2D SVG Line-Art Doodle Background (Opacity 0.04–0.06) -->
+  <!-- Projector-Friendly Animated 2D Line-Art SVG Doodle Wallpaper (28 Doodles) -->
   <div class="doodle-bg" aria-hidden="true">
-    <!-- Open Book Doodle (Top Left) -->
-    <svg class="doodle doodle--1" viewBox="0 0 120 96" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M60 24C48 16 28 16 14 22V78C28 72 48 72 60 80C72 72 92 72 106 78V22C92 16 72 16 60 24Z" />
-      <path d="M60 24V80" />
-      <path d="M24 36H48M24 46H46M24 56H42" />
-      <path d="M72 36H96M74 46H96M78 56H96" />
+    <svg class="doodle-sprite" aria-hidden="true">
+      <defs>
+        <!-- 1. Open Book -->
+        <symbol id="d-open-book" viewBox="0 0 48 48">
+          <path d="M24 12C19 9 12 9 6 11.5V37C12 34.5 19 34.5 24 38C29 34.5 36 34.5 42 37V11.5C36 9 29 9 24 12Z" />
+          <path d="M24 12V38" />
+          <path d="M11 18H19M11 23H18M11 28H16M29 18H37M30 23H37M32 28H37" />
+        </symbol>
+        <!-- 2. Stacked Books -->
+        <symbol id="d-stacked-books" viewBox="0 0 48 48">
+          <rect x="7" y="29" width="34" height="9" rx="2" />
+          <path d="M13 29V38M35 29V38" />
+          <rect x="10" y="20" width="30" height="9" rx="2" />
+          <path d="M16 20V29M34 20V29" />
+          <rect x="8" y="11" width="28" height="9" rx="2" />
+          <path d="M28 11V24L31 21.5L34 24V11" />
+        </symbol>
+        <!-- 3. Manga / Comic Speech Bubble -->
+        <symbol id="d-speech" viewBox="0 0 48 48">
+          <path d="M9 12H39C41.2 12 43 13.8 43 16V30C43 32.2 41.2 34 39 34H22L13 41V34H9C6.8 34 5 32.2 5 30V16C5 13.8 6.8 12 9 12Z" />
+          <path d="M14 20H34M14 26H27" />
+        </symbol>
+        <!-- 4. Sparkles & Stars -->
+        <symbol id="d-sparkles" viewBox="0 0 48 48">
+          <path d="M22 6L24.8 18.2L37 21L24.8 23.8L22 36L19.2 23.8L7 21L19.2 18.2L22 6Z" />
+          <path d="M37 29L38.4 34.6L44 36L38.4 37.4L37 43L35.6 37.4L30 36L35.6 34.6L37 29Z" />
+          <circle cx="11" cy="36" r="2" />
+        </symbol>
+        <!-- 5. Fountain Pen -->
+        <symbol id="d-pen" viewBox="0 0 48 48">
+          <path d="M35 7L41 13L20 34L8 40L14 28L35 7Z" />
+          <path d="M29 13L35 19" />
+          <path d="M8 40L19 29" />
+          <circle cx="20.5" cy="27.5" r="1.6" />
+        </symbol>
+        <!-- 6. Bookmark Ribbon -->
+        <symbol id="d-bookmark" viewBox="0 0 48 48">
+          <path d="M14 8H34C35.1 8 36 8.9 36 10V40L24 32L12 40V10C12 8.9 12.9 8 14 8Z" />
+          <path d="M24 14L25.5 18.5L30 20L25.5 21.5L24 26L22.5 21.5L18 20L22.5 18.5L24 14Z" />
+        </symbol>
+        <!-- 7. Reading Glasses -->
+        <symbol id="d-glasses" viewBox="0 0 48 48">
+          <circle cx="14.5" cy="27" r="7.5" />
+          <circle cx="33.5" cy="27" r="7.5" />
+          <path d="M22 27C23.2 25.5 24.8 25.5 26 27" />
+          <path d="M7 25L11 15C11.7 13.5 13 13 14.5 13" />
+          <path d="M41 25L37 15C36.3 13.5 35 13 33.5 13" />
+        </symbol>
+        <!-- 8. Scroll / Parchment -->
+        <symbol id="d-scroll" viewBox="0 0 48 48">
+          <path d="M13 11H35C37.2 11 39 12.8 39 15C39 17.2 37.2 19 35 19H33V35C33 37.8 30.8 40 28 40H11C8.8 40 7 38.2 7 36C7 33.8 8.8 32 11 32H13V11Z" />
+          <path d="M13 11C10.8 11 9 12.8 9 15C9 17.2 10.8 19 13 19" />
+          <path d="M18 20H28M18 25H28M18 30H24" />
+        </symbol>
+        <!-- 9. Page Turn Icon -->
+        <symbol id="d-page-turn" viewBox="0 0 48 48">
+          <path d="M11 7H30L39 16V41H11V7Z" />
+          <path d="M30 7V16H39" />
+          <path d="M17 22H33M17 28H33M17 34H26" />
+          <path d="M31 35C34 35 36.5 32.5 36.5 29.5" />
+        </symbol>
+        <!-- 10. Manga Panel Grid -->
+        <symbol id="d-manga-panel" viewBox="0 0 48 48">
+          <rect x="7" y="7" width="34" height="34" rx="2.5" />
+          <path d="M7 22H41M25 7V22M20 22L17 41" />
+          <path d="M12 13L20 16M29 14H36M25 30L36 28M26 35L35 34" />
+        </symbol>
+      </defs>
     </svg>
 
-    <!-- Fountain Pen & Nib Doodle (Top Right) -->
-    <svg class="doodle doodle--2" viewBox="0 0 110 110" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M84 18L92 26L44 74L22 86L34 64L84 18Z" />
-      <path d="M68 34L76 42" />
-      <path d="M22 86L42 66" />
-      <circle cx="44" cy="64" r="2.5" />
-      <path d="M18 92C28 96 42 94 52 90" stroke-dasharray="3 4" />
-    </svg>
-
-    <!-- Manga Panel Grid Doodle (Mid Left) -->
-    <svg class="doodle doodle--3" viewBox="0 0 128 128" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="12" y="12" width="104" height="104" rx="4" />
-      <path d="M12 58H116" />
-      <path d="M64 12V58" />
-      <path d="M46 58L38 116" />
-      <path d="M22 24L36 32M22 34L44 42" />
-      <path d="M76 28C76 23 82 20 90 20C98 20 104 24 104 30C104 35 99 39 92 39L86 46V39C80 38 76 34 76 28Z" />
-      <path d="M62 76L98 70M66 86L102 82M72 96L94 94" />
-    </svg>
-
-    <!-- Editorial Stars & Sparkles Doodle (Center Right) -->
-    <svg class="doodle doodle--4" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M56 14L62 42L90 48L62 54L56 82L50 54L22 48L50 42L56 14Z" />
-      <path d="M96 74L99 86L111 89L99 92L96 104L93 92L81 89L93 86L96 74Z" />
-      <circle cx="28" cy="88" r="4" />
-      <circle cx="94" cy="24" r="3" />
-    </svg>
-
-    <!-- Stacked Study Books & Bookmark Ribbon (Lower Left) -->
-    <svg class="doodle doodle--5" viewBox="0 0 130 110" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="18" y="64" width="94" height="24" rx="4" />
-      <path d="M30 64V88M98 64V88" />
-      <rect x="26" y="40" width="82" height="24" rx="4" />
-      <path d="M40 40V64M94 40V64" />
-      <rect x="20" y="18" width="76" height="22" rx="4" />
-      <path d="M76 18V50L82 44L88 50V18" />
-    </svg>
-
-    <!-- Floating Page & Stars Doodle (Lower Right) -->
-    <svg class="doodle doodle--6" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M28 18H78L94 34V102H28V18Z" />
-      <path d="M78 18V34H94" />
-      <path d="M40 46H82M40 58H82M40 70H72M40 82H64" />
-      <path d="M18 68L21 76L29 79L21 82L18 90L15 82L7 79L15 76L18 68Z" />
-    </svg>
+    <!-- 9 Vertical Lanes x 2 Doodles/Lane = 18 Non-Overlapping Doodles -->
+    <svg class="doodle doodle--1"><use href="#d-open-book" /></svg>
+    <svg class="doodle doodle--2"><use href="#d-sparkles" /></svg>
+    <svg class="doodle doodle--3"><use href="#d-pen" /></svg>
+    <svg class="doodle doodle--4"><use href="#d-speech" /></svg>
+    <svg class="doodle doodle--5"><use href="#d-glasses" /></svg>
+    <svg class="doodle doodle--6"><use href="#d-stacked-books" /></svg>
+    <svg class="doodle doodle--7"><use href="#d-bookmark" /></svg>
+    <svg class="doodle doodle--8"><use href="#d-scroll" /></svg>
+    <svg class="doodle doodle--9"><use href="#d-page-turn" /></svg>
+    <svg class="doodle doodle--10"><use href="#d-manga-panel" /></svg>
+    <svg class="doodle doodle--11"><use href="#d-open-book" /></svg>
+    <svg class="doodle doodle--12"><use href="#d-sparkles" /></svg>
+    <svg class="doodle doodle--13"><use href="#d-speech" /></svg>
+    <svg class="doodle doodle--14"><use href="#d-pen" /></svg>
+    <svg class="doodle doodle--15"><use href="#d-stacked-books" /></svg>
+    <svg class="doodle doodle--16"><use href="#d-bookmark" /></svg>
+    <svg class="doodle doodle--17"><use href="#d-glasses" /></svg>
+    <svg class="doodle doodle--18"><use href="#d-page-turn" /></svg>
   </div>
 
   <!-- Top Navigation Bar (Hick's Law Clean Layout + Fitt's Law Targets) -->
@@ -126,7 +162,7 @@
           <div class="search-results" id="search-results" role="listbox" aria-label="Search results" hidden></div>
         </div>
 
-        <!-- Credits Balance Badge -->
+        <!-- Credits & Subscription Tier Badge -->
         <button
           type="button"
           class="pill-btn pill-btn--credits"
@@ -138,7 +174,8 @@
             <circle cx="12" cy="12" r="9" />
             <path d="M12 7.5V16.5M9.5 10.2C9.5 9 10.6 8.2 12 8.2C13.4 8.2 14.5 9 14.5 10.1C14.5 11.4 13.1 11.8 12 12.1C10.9 12.4 9.5 12.8 9.5 14.1C9.5 15.2 10.6 16 12 16C13.4 16 14.5 15.2 14.5 14" />
           </svg>
-          <span id="credits-badge-label">15 Credits</span>
+          <span id="credits-badge-label">Plans</span>
+          <span class="tier-mini-badge" id="tier-mini-badge" hidden></span>
         </button>
 
         <!-- Bookmarks Drawer Button -->
@@ -153,7 +190,7 @@
             <path d="M6 4H18V20L12 15.8L6 20V4Z" />
           </svg>
           <span class="hide-sm">Bookmarks</span>
-          <span class="count-chip" id="bookmarks-count-chip">2</span>
+          <span class="count-chip" id="bookmarks-count-chip" hidden>0</span>
         </button>
 
         <!-- Request a Book Button -->
@@ -168,6 +205,19 @@
           </svg>
           <span class="hide-md">Request a Book</span>
         </button>
+
+        <!-- Admin Pill (Visible only when user.role === 'admin') -->
+        <a
+          href="/admin.html"
+          class="pill-btn pill-btn--admin"
+          id="admin-nav-btn"
+          hidden
+        >
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3L4 7V12C4 16.9 7.4 20.6 12 22C16.6 20.6 20 16.9 20 12V7L12 3Z" />
+          </svg>
+          <span>Admin</span>
+        </a>
 
         <!-- Log In / User Account Pill -->
         <button
@@ -532,6 +582,7 @@
   <!-- Instant Toast Notification Stack -->
   <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="js/data.js"></script>
   <script src="js/app.js"></script>
 </body>
